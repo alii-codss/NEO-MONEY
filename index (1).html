@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#dfff45">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='17' fill='%23171914'/%3E%3Cpath d='M18 46V18h8l12 16V18h8v28h-8L26 30v16z' fill='%23dfff45'/%3E%3C/svg%3E">
+<title>NEO MONEY — Xarajatlar daftari</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800;900&display=swap');
+:root{--lime:#dfff45;--ink:#171914;--paper:#f2f2eb;--muted:#77796f;--line:#d9dbd0;--white:#fff;--red:#f05c4f;--blue:#6679e8;--purple:#9b78db;--orange:#ef9d42}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}.shell{max-width:1320px;margin:auto;padding:0 42px 60px}.topbar{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-1.1px;font-size:21px}.brandmark{width:37px;height:37px;background:var(--ink);color:var(--lime);display:grid;place-items:center;border-radius:11px;font-size:20px;transform:rotate(-7deg)}.brand span{color:#85877d}.topright{display:flex;align-items:center;gap:15px}.live{font:11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:1px;color:#4e6b14}.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#84b900;margin-right:8px;box-shadow:0 0 0 4px #dfff4555}.date{font:11px 'DM Mono',monospace;color:#73766d;border:1px solid var(--line);padding:10px 13px;border-radius:50px}
+.intro{padding:52px 0 30px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}.kicker{font:11px 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:#77796f;margin-bottom:15px}.intro h1{font-size:clamp(42px,7vw,86px);line-height:.94;letter-spacing:-6px;margin:0;font-weight:900}.intro h1 em{font-style:normal;color:#8aa800}.intro-note{max-width:245px;font-size:13px;line-height:1.7;color:#66695f;padding-bottom:7px}.intro-note b{color:var(--ink)}
+.overview{display:grid;grid-template-columns:1.5fr .8fr .8fr;gap:13px}.balance{background:var(--ink);color:var(--white);border-radius:23px;padding:26px 29px;min-height:215px;position:relative;overflow:hidden}.balance:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff20;border-radius:50%;right:-85px;top:-105px;box-shadow:0 0 0 25px #ffffff08,0 0 0 52px #ffffff06}.balance-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}.micro{font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:1.5px;color:#a9ac9f}.pill{background:var(--lime);color:var(--ink);font:10px 'DM Mono',monospace;padding:7px 10px;border-radius:30px}.balance-number{font-size:clamp(32px,5vw,53px);letter-spacing:-2.7px;font-weight:800;margin:29px 0 4px;position:relative;z-index:1}.balance-number small{font-size:15px;letter-spacing:0;color:#c3c6b9;font-weight:600}.balance-foot{font-size:11px;color:#a9ac9f;position:relative;z-index:1}.mini-card{border:1px solid var(--line);border-radius:23px;padding:24px 23px;display:flex;flex-direction:column;justify-content:space-between;min-height:215px;background:#e9eae1}.mini-card.lime{background:var(--lime);border-color:var(--lime)}.mini-icon{width:36px;height:36px;background:#ffffffa0;border-radius:12px;display:grid;place-items:center;font-size:17px}.mini-card .micro{color:#77796f}.mini-card.lime .micro{color:#46521d}.mini-value{font-size:clamp(21px,2.7vw,29px);font-weight:850;letter-spacing:-1.2px;margin-top:12px;overflow-wrap:anywhere}.mini-sub{font:10px 'DM Mono',monospace;color:#77796f;margin-top:5px}
+.content{display:grid;grid-template-columns:350px minmax(0,1fr);gap:15px;margin-top:15px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.panel-title{font-size:16px;font-weight:850;letter-spacing:-.4px}.panel-tag{font:10px 'DM Mono',monospace;color:#85877d;text-transform:uppercase;letter-spacing:1px}.form-panel{background:#e8e9df}.field{margin-bottom:16px}.field label{display:block;font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:1.2px;color:#73766d;margin-bottom:8px}.field input,.field select{width:100%;border:1px solid #d4d7ca;background:#f8f9f3;padding:14px 14px;border-radius:12px;outline:none;color:var(--ink);font-size:13px;font-weight:650;transition:.2s}.field input:focus,.field select:focus{border-color:#829d00;box-shadow:0 0 0 3px #dfff4577}.field input::placeholder{color:#a0a398;font-weight:500}.add-btn{width:100%;border:0;background:var(--lime);padding:16px;border-radius:12px;font-size:13px;font-weight:900;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:.2s}.add-btn:hover{background:#c9ed2c;transform:translateY(-2px);box-shadow:0 8px 18px #a5c52d40}.add-btn span:last-child{font-size:19px}
+.history{min-height:430px}.history-tools{display:flex;gap:8px;align-items:center}.search{width:155px;max-width:42vw;border:1px solid var(--line);background:#f7f8f2;padding:10px 12px;border-radius:10px;font-size:11px;outline:none}.search:focus{border-color:#849c14}.expense-list{display:flex;flex-direction:column}.expense{display:grid;grid-template-columns:44px minmax(0,1fr) auto 31px;gap:12px;align-items:center;padding:14px 2px;border-top:1px solid #eceee7;animation:appear .3s ease both}.expense:first-child{border-top:0}.cat-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:19px;background:#f0f1e9}.expense-title{font-size:13px;font-weight:800;overflow-wrap:anywhere}.expense-meta{font:10px 'DM Mono',monospace;color:#92948b;margin-top:5px}.expense-amount{font:12px 'DM Mono',monospace;font-weight:500;white-space:nowrap}.delete{border:1px solid #eee0dc;background:#fff6f3;color:#d45d4f;border-radius:9px;width:29px;height:29px;cursor:pointer;font-size:17px;transition:.2s}.delete:hover{background:#ffe4dd}.empty{text-align:center;padding:60px 12px;color:#898c81;font-size:12px;line-height:1.8}.empty .big{font-size:34px;margin-bottom:10px}
+.analytics{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}.chart-panel{min-height:245px}.category-row{margin:17px 0}.category-top{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:750;margin-bottom:8px}.category-top span:last-child{font:10px 'DM Mono',monospace;color:#82857b}.track{height:9px;background:#eff0e9;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;transition:width .5s ease}.insight{background:var(--lime);border:0;position:relative;overflow:hidden}.insight:after{content:"↗";position:absolute;right:15px;bottom:-45px;font-size:150px;font-weight:900;color:#1719140c;line-height:1}.insight .panel-title{font-size:17px}.insight-copy{font-size:13px;line-height:1.8;max-width:390px;margin-top:26px;position:relative;z-index:1}.insight-copy strong{font-size:23px;letter-spacing:-.7px}.insight-foot{font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:1px;margin-top:20px;position:relative;z-index:1}
+.storage-note{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px;padding:15px 19px;border:1px dashed #c9cbbf;border-radius:15px;color:#73766d;font-size:11px}.storage-note strong{color:#3e6410}.clear{border:0;background:transparent;color:#b74e43;font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.7px;cursor:pointer;padding:8px}.clear:hover{text-decoration:underline}.footer{display:flex;justify-content:space-between;gap:15px;margin-top:35px;color:#92948b;font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:1px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--lime);padding:13px 18px;border-radius:12px;font-size:12px;font-weight:750;transition:.25s;pointer-events:none;box-shadow:0 8px 30px #0002;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.shell{padding:0 22px 40px}.overview{grid-template-columns:1fr 1fr}.balance{grid-column:span 2;min-height:190px}.mini-card{min-height:155px}.content{grid-template-columns:1fr}.form-panel form{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.form-panel .add-btn{grid-column:span 2}.analytics{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.shell{padding:0 15px 35px}.topbar{height:70px}.brand{font-size:17px}.brandmark{width:33px;height:33px}.live{display:none}.date{font-size:9px;padding:8px}.intro{padding:37px 0 23px;display:block}.intro h1{font-size:54px;letter-spacing:-4px}.intro-note{margin-top:16px;max-width:320px;font-size:12px}.overview{gap:9px}.balance{padding:21px;min-height:180px;border-radius:18px}.balance-number{font-size:38px;margin-top:25px}.mini-card{padding:17px;border-radius:18px;min-height:142px}.mini-value{font-size:20px}.content{margin-top:10px;gap:10px}.panel{padding:18px;border-radius:18px}.form-panel form{display:block}.history{min-height:350px}.panel-head{margin-bottom:16px}.panel-title{font-size:14px}.search{width:125px}.expense{grid-template-columns:38px minmax(0,1fr) auto 28px;gap:8px;padding:12px 0}.cat-icon{width:36px;height:36px;font-size:16px}.expense-title{font-size:12px}.expense-amount{font-size:10px}.delete{width:27px;height:27px}.analytics{grid-template-columns:1fr;gap:10px}.chart-panel{min-height:210px}.storage-note{align-items:flex-start;flex-direction:column}.footer{font-size:8px;flex-direction:column}.insight-copy{margin-top:18px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+ <div class="brand"><div class="brandmark">N</div>NEO<span> / MONEY</span></div>
+ <div class="topright"><div class="live">Personal finance system</div><div class="date" id="date"></div></div>
+</header>
+<section class="intro">
+ <div><div class="kicker">01 — Shaxsiy moliya / nazorat paneli</div><h1>PULINGNI<br><em>BOSHQAR.</em></h1></div>
+ <div class="intro-note">Har bir so‘mning o‘z manzili bor. <b>Qayerga sarflayotganingni bil — pulingni ongli boshqar.</b></div>
+</section>
+<section class="overview">
+ <div class="balance"><div class="balance-top"><div class="micro">Jami xarajatlar / all time</div><div class="pill">● LIVE TRACKING</div></div><div class="balance-number" id="total">0 <small>SO‘M</small></div><div class="balance-foot">Barcha qayd etilgan xarajatlar yig‘indisi</div></div>
+ <div class="mini-card"><div><div class="mini-icon">↗</div><div class="micro" style="margin-top:15px">Bugun sarflandi</div></div><div><div class="mini-value" id="todayTotal">0</div><div class="mini-sub">SO‘M / TODAY</div></div></div>
+ <div class="mini-card lime"><div><div class="mini-icon">▤</div><div class="micro" style="margin-top:15px">Xarajatlar soni</div></div><div><div class="mini-value" id="count">0</div><div class="mini-sub">TA / RECORDS</div></div></div>
+</section>
+<main class="content">
+ <section class="panel form-panel">
+  <div class="panel-head"><div><div class="panel-tag">02 — Yangi yozuv</div><div class="panel-title" style="margin-top:7px">Xarajat qo‘shish <span style="color:#8aa800">＋</span></div></div></div>
+  <form id="form">
+   <div class="field"><label for="amount">Summa / so‘m</label><input id="amount" type="number" min="1" step="1" placeholder="25 000" required></div>
+   <div class="field"><label for="description">Nima uchun?</label><input id="description" type="text" maxlength="70" placeholder="Masalan: Tushlik" required></div>
+   <div class="field"><label for="category">Kategoriya</label><select id="category"><option value="Ovqat">🍔　Ovqat</option><option value="Transport">🚕　Transport</option><option value="O‘yin">🎮　O‘yin</option><option value="Boshqa">📦　Boshqa</option></select></div>
+   <button class="add-btn" type="submit"><span>XARAJATNI SAQLASH</span><span>↗</span></button>
+  </form>
+ </section>
+ <section class="panel history">
+  <div class="panel-head"><div><div class="panel-tag">03 — Tranzaksiyalar</div><div class="panel-title" style="margin-top:7px">Xarajatlar tarixi</div></div><div class="history-tools"><input class="search" id="search" type="search" placeholder="Qidirish..."></div></div>
+  <div class="expense-list" id="list"><div class="empty"><div class="big">◌</div>Hozircha xarajat yo‘q.<br>Birinchi yozuvingni qo‘sh!</div></div>
+ </section>
+</main>
+<section class="analytics">
+ <div class="panel chart-panel"><div class="panel-head"><div><div class="panel-tag">04 — Tahlil</div><div class="panel-title" style="margin-top:7px">Pul qayerga ketdi?</div></div><div class="panel-tag">BY CATEGORY</div></div><div id="bars"><div class="empty">Tahlil uchun xarajat qo‘shing.</div></div></div>
+ <div class="panel chart-panel insight"><div class="panel-tag">05 — Money mindset</div><div class="panel-title" style="margin-top:8px">Kichik xarajatlar,<br>katta natijalar.</div><div class="insight-copy" id="insight">Bugun moliyaviy odatlaringni kuzatishni boshlagin. Har bir qayd — yaxshiroq qaror sari bir qadam.</div><div class="insight-foot">KNOW YOUR MONEY. OWN YOUR FUTURE.</div></div>
+</section>
+<div class="storage-note"><div>◉ &nbsp; <strong>Avtomatik saqlash faol.</strong> Ma’lumotlar shu brauzerda localStorage orqali saqlanadi.</div><button class="clear" id="clear" type="button">BARCHASINI TOZALASH ↗</button></div>
+<footer class="footer"><span>NEO / MONEY — PERSONAL FINANCE</span><span>MADE TO TAKE CONTROL · 2026</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='xarajatlar_daftari_pro_v1';
+const info={'Ovqat':{icon:'🍔',color:'#ef9d42'},'Transport':{icon:'🚕',color:'#6679e8'},'O‘yin':{icon:'🎮',color:'#9b78db'},'Boshqa':{icon:'📦',color:'#8aa800'}};
+let expenses=[];try{const s=localStorage.getItem(KEY);expenses=s?JSON.parse(s):[];if(!Array.isArray(expenses))expenses=[];}catch(e){expenses=[];}
+const fmt=n=>new Intl.NumberFormat('uz-UZ',{maximumFractionDigits:0}).format(Math.round(n));
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+document.getElementById('date').textContent=new Intl.DateTimeFormat('uz-UZ',{day:'2-digit',month:'short',year:'numeric'}).format(new Date()).toUpperCase();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(expenses));}catch(e){toast('Saqlashda xatolik yuz berdi.');}}
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2200);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+ const total=expenses.reduce((a,x)=>a+Number(x.amount||0),0),tod=expenses.filter(x=>x.date===today()).reduce((a,x)=>a+Number(x.amount||0),0);
+ document.getElementById('total').innerHTML=`${fmt(total)} <small>SO‘M</small>`;
+ document.getElementById('todayTotal').textContent=fmt(tod);
+ document.getElementById('count').textContent=expenses.length;
+ const q=document.getElementById('search').value.trim().toLocaleLowerCase('uz');
+ const shown=[...expenses].sort((a,b)=>b.createdAt-a.createdAt).filter(x=>(x.description+' '+x.category).toLocaleLowerCase('uz').includes(q));
+ const list=document.getElementById('list');
+ list.innerHTML=shown.length?shown.map(x=>{const c=info[x.category]||info['Boshqa'],d=new Date(x.createdAt);return `<div class="expense"><div class="cat-icon">${c.icon}</div><div><div class="expense-title">${esc(x.description)}</div><div class="expense-meta">${esc(x.category)}　/　${d.toLocaleDateString('uz-UZ')} · ${d.toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'})}</div></div><div class="expense-amount">− ${fmt(x.amount)} so‘m</div><button class="delete" type="button" data-id="${esc(x.id)}" title="O‘chirish">×</button></div>`}).join(''):`<div class="empty"><div class="big">${expenses.length?'⌕':'◌'}</div>${expenses.length?'Qidiruv bo‘yicha natija yo‘q.':'Hozircha xarajat yo‘q.<br>Birinchi yozuvingni qo‘sh!'}</div>`;
+ const sums={};expenses.forEach(x=>sums[x.category]=(sums[x.category]||0)+Number(x.amount));
+ const bars=document.getElementById('bars');
+ bars.innerHTML=total?Object.keys(info).map(k=>{const v=sums[k]||0;if(!v)return '';return `<div class="category-row"><div class="category-top"><span>${info[k].icon}　${k}</span><span>${fmt(v)} so‘m · ${(v/total*100).toFixed(1)}%</span></div><div class="track"><div class="fill" style="width:${v/total*100}%;background:${info[k].color}"></div></div></div>`}).join(''):'<div class="empty">Tahlil uchun xarajat qo‘shing.</div>';
+ const biggest=Object.entries(sums).sort((a,b)=>b[1]-a[1])[0];
+ document.getElementById('insight').innerHTML=biggest?`Eng ko‘p xarajating <strong>${esc(biggest[0])}</strong> kategoriyasiga to‘g‘ri kelmoqda. Bu yo‘nalishda jami <strong>${fmt(biggest[1])} so‘m</strong> sarflagansan. Xarajatlaringni kuzatishda davom et!`:'Bugun moliyaviy odatlaringni kuzatishni boshlagin. Har bir qayd — yaxshiroq qaror sari bir qadam.';
+}
+document.getElementById('form').addEventListener('submit',function(e){
+ e.preventDefault();
+ const amountInput=document.getElementById('amount');
+ const descriptionInput=document.getElementById('description');
+ const amount=Number(amountInput.value);
+ const description=descriptionInput.value.trim();
+ const category=document.getElementById('category').value;
+ if(!amountInput.value || !Number.isFinite(amount) || amount<=0){toast('Summani to‘g‘ri kiriting.');amountInput.focus();return;}
+ if(!description){toast('Xarajat nima uchunligini yozing.');descriptionInput.focus();return;}
+ const record={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),amount:amount,description:description,category:category,date:today(),createdAt:Date.now()};
+ expenses.unshift(record);
+ save();
+ this.reset();
+ render();
+ toast('Xarajat muvaffaqiyatli saqlandi ✓');
+});
+document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;expenses=expenses.filter(x=>String(x.id)!==b.dataset.id);save();render();toast('Xarajat o‘chirildi.');});
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('clear').addEventListener('click',()=>{if(!expenses.length){toast('Hozircha xarajat yo‘q.');return;}if(confirm('Barcha xarajatlarni o‘chirishga ishonchingiz komilmi? Bu amalni ortga qaytarib bo‘lmaydi.')){expenses=[];save();render();toast('Barcha ma’lumotlar tozalandi.');}});
+render();
+</script>
+</body>
+</html>
